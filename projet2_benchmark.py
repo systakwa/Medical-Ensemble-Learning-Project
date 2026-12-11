@@ -36,7 +36,7 @@ OUT = Path("results_projet2")
 # Add your CSV files here: "name": ("path.csv", "target_column").
 # The target must have exactly two classes; the positive (disease) class must sort last (e.g. 1).
 CSV_DATASETS = {
-    "liver": ("liver.csv", "Diagnosis"),
+    "liver": ("liver.xls", "Diagnosis"),
 }
 
 
@@ -44,7 +44,7 @@ def load_datasets():
     bc = load_breast_cancer(as_frame=True)
     data = {"breast_cancer_wdbc": (bc.data, (bc.target == 0).astype(int))}  # 1 = malignant
     for name, (path, target) in CSV_DATASETS.items():
-        df = pd.read_csv(path).drop_duplicates().dropna(subset=[target])
+        df = pd.read_excel(path).drop_duplicates().dropna(subset=[target])
         classes = sorted(df[target].unique())
         assert len(classes) == 2, f"{name}: target must be binary, found {classes}"
         data[name] = (df.drop(columns=target), (df[target] == classes[1]).astype(int))
