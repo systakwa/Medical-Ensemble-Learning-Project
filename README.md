@@ -17,3 +17,4 @@ The primary focus of this repository is the **Liver Disease** dataset (analyzed 
 To reproduce the Liver Disease experiments:
 ```bash
 pip install pandas numpy scikit-learn matplotlib seaborn xgboost shap gymnasium stable-baselines3
+*Note: The dataset is provided in Excel format (`liver.xls`). The code has been updated to use `pd.read_excel()`.*
